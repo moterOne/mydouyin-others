@@ -1,0 +1,101 @@
+{
+  "id": "myvideo",
+  "version": "0.3.2",
+  "name": "MyVideo",
+  "label": "MyVideo",
+  "description": "多站点视频的推荐、热门、频道和详情；保留站点分区与跨站聚合特色。原生播放暂不支持，站点含 18+ 内容。",
+  "aliases": ["myvideo", "my-video"],
+  "group": "video_community",
+  "accentColor": "#7C3AED",
+  "apiVersion": 2,
+  "entry": "plugin.ts",
+  "icon": "icon.svg",
+  "searchHint": "搜索已启用站点",
+  "network": {
+    "baseUrl": "https://rouvb2.xyz",
+    "proxyPolicy": "system",
+    "allowedHosts": [
+      "rouvb2.xyz",
+      "v.rn252.xyz",
+      "51blk20.com",
+      "mmivdkrjt.cc",
+      "www.mmivdkrjt.cc",
+      "*.tehrfquvm.cc",
+      "allow.tehrfquvm.cc",
+      "billion.tehrfquvm.cc",
+      "blue.tehrfquvm.cc",
+      "d36tmvlqa1tkhg.cloudfront.net",
+      "pic.ljsjlr.cn"
+    ],
+    "imageReferer": "https://rouvb2.xyz/"
+  },
+  "capabilities": ["home", "catalog", "detail", "search", "suggest", "settings"],
+  "channels": [
+    {
+      "id": "home",
+      "title": "推荐",
+      "kind": "shelves"
+    },
+    {
+      "id": "hot",
+      "title": "热门",
+      "kind": "grid",
+      "cardAspect": "16:9",
+      "filters": [
+        { "key": "source", "label": "站点", "options": [{ "value": "all", "label": "全部站点" }, { "value": "rouv", "label": "Rouv" }, { "value": "51blk-line-1", "label": "51爆料 · 线路一" }, { "value": "51blk-line-2", "label": "51爆料 · 线路二" }, { "value": "51blk-line-3", "label": "51爆料 · 线路三" }, { "value": "51blk-line-4", "label": "51爆料 · 线路四" }] },
+        {
+          "key": "sort",
+          "label": "排序",
+          "options": [
+            { "value": "views", "label": "最多播放" },
+            { "value": "latest", "label": "最新发布" },
+            { "value": "likes", "label": "最多点赞" }
+          ]
+        },
+        { "key": "hide_watched", "label": "观看记录", "options": [{ "value": "all", "label": "全部" }, { "value": "hide", "label": "隐藏已看" }] }
+      ]
+    },
+    {
+      "id": "all",
+      "title": "全部视频",
+      "kind": "grid",
+      "cardAspect": "16:9",
+      "filters": [
+        { "key": "source", "label": "站点", "options": [{ "value": "all", "label": "全部站点" }, { "value": "rouv", "label": "Rouv" }, { "value": "51blk-line-1", "label": "51爆料 · 线路一" }, { "value": "51blk-line-2", "label": "51爆料 · 线路二" }, { "value": "51blk-line-3", "label": "51爆料 · 线路三" }, { "value": "51blk-line-4", "label": "51爆料 · 线路四" }] },
+        { "key": "sort", "label": "排序", "options": [{ "value": "latest", "label": "最新发布" }, { "value": "views", "label": "最多播放" }, { "value": "likes", "label": "最多点赞" }] },
+        { "key": "hide_watched", "label": "观看记录", "options": [{ "value": "all", "label": "全部" }, { "value": "hide", "label": "隐藏已看" }] }
+      ]
+    },
+    {
+      "id": "rouv",
+      "title": "Rouv",
+      "kind": "grid",
+      "cardAspect": "16:9",
+      "filters": [
+        { "key": "sort", "label": "排序", "options": [{ "value": "latest", "label": "最新发布" }, { "value": "views", "label": "最多播放" }, { "value": "likes", "label": "最多点赞" }] },
+        { "key": "hide_watched", "label": "观看记录", "options": [{ "value": "all", "label": "全部" }, { "value": "hide", "label": "隐藏已看" }] }
+      ]
+    },
+    {
+      "id": "group.51blk",
+      "title": "51爆料",
+      "kind": "grid",
+      "cardAspect": "16:9",
+      "filters": [
+        { "key": "source", "label": "线路", "options": [
+          { "value": "all", "label": "全部线路" },
+          { "value": "51blk-line-1", "label": "线路一" },
+          { "value": "51blk-line-2", "label": "线路二" },
+          { "value": "51blk-line-3", "label": "线路三" },
+          { "value": "51blk-line-4", "label": "线路四" }
+        ] },
+        { "key": "sort", "label": "排序", "options": [{ "value": "latest", "label": "最新发布" }, { "value": "views", "label": "最多播放" }, { "value": "likes", "label": "最多点赞" }] },
+        { "key": "hide_watched", "label": "观看记录", "options": [{ "value": "all", "label": "全部" }, { "value": "hide", "label": "隐藏已看" }] }
+      ]
+    }
+  ],
+  "player": {
+    "fit": "contain",
+    "title": "wrap"
+  }
+}
