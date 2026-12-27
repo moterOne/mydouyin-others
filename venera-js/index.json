@@ -1,0 +1,44 @@
+[
+  {
+    "name": "漫小肆韩漫",
+    "fileName": "jjmhw.js",
+    "key": "jjmhw",
+    "version": "1.0.15",
+    "description": "漫小肆韩漫源，支持榜单、收藏评论及源级并发设置"
+  },
+  {
+    "name": "开心看漫画",
+    "fileName": "kxmanhua.js",
+    "key": "kxmanhua",
+    "version": "1.0.8",
+    "description": "开心看漫画源，支持榜单、分类筛选和源级并发设置"
+  },
+  {
+    "name": "包子漫画",
+    "fileName": "baozi.js",
+    "key": "baozi",
+    "version": "1.2.6",
+    "description": "包子漫画源，支持分类、搜索、收藏和阅读"
+  },
+  {
+    "name": "肉漫屋",
+    "fileName": "roum30.js",
+    "key": "roum30",
+    "version": "1.0.7",
+    "description": "肉漫屋源，支持完结筛选、搜索排序、人气榜和源级并发设置"
+  },
+  {
+    "name": "色漫屋",
+    "fileName": "semanw.js",
+    "key": "semanw",
+    "version": "1.0.2",
+    "description": "色漫屋源，支持首页、分类、搜索和章节阅读及源级并发设置"
+  },
+  {
+    "name": "色友漫画",
+    "fileName": "seyoumanhua.js",
+    "key": "seyoumanhua",
+    "version": "1.0.2",
+    "description": "色友漫画源，支持分类、搜索和章节阅读及源级并发设置"
+  }
+]
