@@ -82,7 +82,7 @@ class Semanw extends ComicSource {
 
   simplifyText(text) {
     if (typeof text !== "string" || !text) return text || "";
-    return host.toSimplifiedChinese(text);
+    return typeof host !== "undefined" && typeof host.toSimplifiedChinese === "function" ? host.toSimplifiedChinese(text) : text;
   }
 
   parseComicList(document) {

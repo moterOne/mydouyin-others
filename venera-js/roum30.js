@@ -8,7 +8,7 @@
 
 
 
-function roumToSimplified(text) { if (typeof text !== "string" || !text) return text || ""; return host.toSimplifiedChinese(text); }
+function roumToSimplified(text) { if (typeof text !== "string" || !text) return text || ""; return typeof host !== "undefined" && typeof host.toSimplifiedChinese === "function" ? host.toSimplifiedChinese(text) : text; }
 
 
 class Roum30 extends ComicSource {

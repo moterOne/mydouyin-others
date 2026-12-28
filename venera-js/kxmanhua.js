@@ -8,7 +8,7 @@
 
 
 
-function kxToSimplified(text) { if (typeof text !== "string" || !text) return text || ""; return host.toSimplifiedChinese(text); }
+function kxToSimplified(text) { if (typeof text !== "string" || !text) return text || ""; return typeof host !== "undefined" && typeof host.toSimplifiedChinese === "function" ? host.toSimplifiedChinese(text) : text; }
 class Kxmanhua extends ComicSource {
   name = "开心看漫画";
   key = "kxmanhua";
