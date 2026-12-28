@@ -4,6 +4,8 @@ class Semanw extends ComicSource {
   version = "1.0.2";
   minAppVersion = "1.0.0";
   url = "https://semanw.com/";
+  sourceUrl = "https://github.com/moterOne/mydouyin-others/blob/main/venera-js/semanw.js";
+  acceleratedUrl = "https://gh.koful.cyou/https://github.com/moterOne/mydouyin-others/blob/main/venera-js/semanw.js";
   settings = {
     downloadThreads: {
       title: "离线下载并发数",

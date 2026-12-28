@@ -4,6 +4,8 @@ class Seyoumanhua extends ComicSource {
   version = "1.0.2";
   minAppVersion = "1.0.0";
   url = "https://www.seyoumanhua.top/";
+  sourceUrl = "https://github.com/moterOne/mydouyin-others/blob/main/venera-js/seyoumanhua.js";
+  acceleratedUrl = "https://gh.koful.cyou/https://github.com/moterOne/mydouyin-others/blob/main/venera-js/seyoumanhua.js";
   settings = {
     site_url: {
       title: "网站地址",
