@@ -14,7 +14,8 @@ class Jjmhw extends ComicSource {
   key = "jjmhw";
   version = "1.0.15";
   minAppVersion = "1.0.0";
-  url = "https://raw.githubusercontent.com/jinmeng3/venera-js/main/jjmhw.js";
+  url = "https://github.com/moterOne/mydouyin-others/blob/main/venera-js/jjmhw.js";
+  acceleratedUrl = "https://gh.koful.cyou/https://github.com/moterOne/mydouyin-others/blob/main/venera-js/jjmhw.js";
   settings = {
     site_url: {
       title: "自定义网站根地址",

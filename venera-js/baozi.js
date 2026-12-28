@@ -79,7 +79,8 @@ class Baozi extends ComicSource {
   minAppVersion = "1.0.0";
 
   // 更新链接
-  url = "https://raw.githubusercontent.com/handahao666-boop/venera_comic_source/main/baozi.js";
+  url = "https://github.com/moterOne/mydouyin-others/blob/main/venera-js/baozi.js";
+  acceleratedUrl = "https://gh.koful.cyou/https://github.com/moterOne/mydouyin-others/blob/main/venera-js/baozi.js";
 
   settings = {
     language: {

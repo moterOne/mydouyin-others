@@ -14,7 +14,8 @@ class Kxmanhua extends ComicSource {
   key = "kxmanhua";
   version = "1.0.8";
   minAppVersion = "1.0.0";
-  url = "https://raw.githubusercontent.com/jinmeng3/venera-js/main/kxmanhua.js";
+  url = "https://github.com/moterOne/mydouyin-others/blob/main/venera-js/kxmanhua.js";
+  acceleratedUrl = "https://gh.koful.cyou/https://github.com/moterOne/mydouyin-others/blob/main/venera-js/kxmanhua.js";
   settings = {
     site_url: {
       title: "自定义网站根地址",

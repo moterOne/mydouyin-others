@@ -16,7 +16,8 @@ class Roum30 extends ComicSource {
   key = "roum30";
   version = "1.0.7";
   minAppVersion = "1.0.0";
-  url = "https://raw.githubusercontent.com/jinmeng3/venera-js/main/roum30.js";
+  url = "https://github.com/moterOne/mydouyin-others/blob/main/venera-js/roum30.js";
+  acceleratedUrl = "https://gh.koful.cyou/https://github.com/moterOne/mydouyin-others/blob/main/venera-js/roum30.js";
   settings = {
     site_url: {
       title: "自定义网站根地址",
