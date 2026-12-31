@@ -8,6 +8,8 @@
 
 
 
+function kxToSimplified(text) { if (typeof text !== "string" || !text) return text || ""; return typeof host !== "undefined" && typeof host.toSimplifiedChinese === "function" ? host.toSimplifiedChinese(text) : text; }
+
 class Kxmanhua extends ComicSource {
   name = "开心看漫画";
   key = "kxmanhua";
@@ -91,9 +93,9 @@ class Kxmanhua extends ComicSource {
     const cover = element.attributes["data-setbg"] || image?.attributes["data-setbg"] || image?.querySelector("img")?.attributes.src || "";
     return {
       id,
-      title: link.text.trim(),
+      title: kxToSimplified(link.text.trim()),
       cover: this.resolveUrl(cover),
-      description: element.querySelector(".ep")?.text.trim() || "",
+      description: kxToSimplified(element.querySelector(".ep")?.text.trim() || ""),
     };
   }
 
@@ -126,7 +128,7 @@ class Kxmanhua extends ComicSource {
         try {
           const sections = {};
           for (const heading of document.querySelectorAll("h4")) {
-            const title = heading.text.trim();
+            const title = kxToSimplified(heading.text.trim());
             const selector = title === "本周热门" ? ".product__sidebar__view__item" : ".product__item";
             let container = heading.parent;
             while (container && !container.querySelectorAll(selector).length) container = container.parent;
@@ -162,7 +164,7 @@ class Kxmanhua extends ComicSource {
         try {
           const sections = {};
           for (const heading of document.querySelectorAll(".trending__product .section-title h4")) {
-            const title = heading.text.trim();
+            const title = kxToSimplified(heading.text.trim());
             let container = heading.parent;
             while (container && !container.querySelectorAll(".product__sidebar__view__item").length) container = container.parent;
             if (!container) continue;
@@ -257,7 +259,7 @@ class Kxmanhua extends ComicSource {
         const chapters = new Map();
         document.querySelectorAll(".chapter_list a[href*='/detail/']").forEach((node) => {
           const href = node.attributes.href;
-          if (href) chapters.set(this.resolveUrl(href), node.text.trim());
+          if (href) chapters.set(this.resolveUrl(href), kxToSimplified(node.text.trim()));
         });
         if (!chapters.size) throw new Error("开心看漫画：详情页未找到章节目录。");
         if (this.loadSetting("chapter_order") === "oldest") {
@@ -267,10 +269,10 @@ class Kxmanhua extends ComicSource {
         }
         const score = document.querySelector(".anime__details__rating span")?.text.match(/([0-9]+([.][0-9]+)?)/)?.[1];
         return new ComicDetails({
-          title,
+          title: kxToSimplified(title),
           cover: this.resolveUrl(cover),
-          description: synopsis,
-          tags: { 作者: author ? [author] : [], 分类: category ? [category] : [], 标签: tags },
+          description: kxToSimplified(synopsis),
+          tags: { 作者: author ? [kxToSimplified(author)] : [], 分类: category ? [kxToSimplified(category)] : [], 标签: tags.map(kxToSimplified) },
           chapters,
           stars: score === undefined ? undefined : Number(score),
           updateTime: updateText,

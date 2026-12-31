@@ -64,12 +64,17 @@ class Semanw extends ComicSource {
     return origin + "/" + segments.join("/") + (suffixAt < 0 ? "" : input.slice(suffixAt));
   }
 
+  simplifyText(text) {
+    if (typeof text !== "string" || !text) return text || "";
+    return typeof host !== "undefined" && typeof host.toSimplifiedChinese === "function" ? host.toSimplifiedChinese(text) : text;
+  }
+
   parseComic(card) {
     const anchor = card.querySelector('a[href*="/read-comics/"]') || card;
     const href = anchor.attributes.href || "";
     const id = href.match(/\/read-comics\/(\d+)\.html(?:[?#].*)?$/)?.[1];
     if (!id) return null;
-    const title = anchor.attributes.title?.trim() || anchor.attributes["aria-label"]?.trim() || card.querySelector(".comics-card__title")?.text.trim() || anchor.text.trim();
+    const title = this.simplifyText(anchor.attributes.title?.trim() || anchor.attributes["aria-label"]?.trim() || card.querySelector(".comics-card__title")?.text.trim() || anchor.text.trim());
     const image = card.querySelector("amp-img") || card.querySelector("img");
     const cover = image?.attributes["data-original"] || image?.attributes["data-src"] || image?.attributes.src || "";
     return {
@@ -184,7 +189,7 @@ class Semanw extends ComicSource {
       if (response.status !== 200) throw new Error(`色漫屋：详情页请求失败（HTTP ${response.status}）。`);
       const document = new HtmlDocument(response.body);
       try {
-        const title = document.querySelector(".comics-detail__title")?.text.trim() || "";
+        const title = this.simplifyText(document.querySelector(".comics-detail__title")?.text.trim() || "");
         if (!title) throw new Error("色漫屋：详情页未找到漫画标题。");
         const coverNode = document.querySelector(".comics-detail amp-img") || document.querySelector(".de-info__bg");
         const coverStyle = coverNode?.attributes.style || "";
@@ -195,7 +200,7 @@ class Semanw extends ComicSource {
         for (const node of chapterNodes) {
           const href = node.attributes.href || "";
           const chapterId = href.match(/\/read-comics\/\d+\/([^/?#]+)(?:\.html)?(?:[?#].*)?$/)?.[1];
-          const chapterTitle = node.attributes.title?.trim() || node.text.trim();
+          const chapterTitle = this.simplifyText(node.attributes.title?.trim() || node.text.trim());
           if (chapterId && chapterTitle) chapters.set(this.resolveUrl(href), chapterTitle);
         }
         if (!chapters.size) throw new Error("色漫屋：详情页未找到章节目录。");
