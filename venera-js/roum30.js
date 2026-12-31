@@ -8,7 +8,6 @@
 
 
 
-function roumToSimplified(text) { if (typeof text !== "string" || !text) return text || ""; return typeof host !== "undefined" && typeof host.toSimplifiedChinese === "function" ? host.toSimplifiedChinese(text) : text; }
 
 
 class Roum30 extends ComicSource {
@@ -90,7 +89,7 @@ class Roum30 extends ComicSource {
     const id = href.match(/\/books\/([^/?#]+)/)?.[1];
     if (!id) throw new Error("肉漫屋：漫画卡片缺少详情链接。");
     const image = element.querySelector("img");
-    const title = roumToSimplified(element.querySelector("h3")?.text.trim() || image?.attributes.alt?.trim() || "");
+    const title = element.querySelector("h3")?.text.trim() || image?.attributes.alt?.trim() || "";
     if (!title) throw new Error("肉漫屋：漫画卡片缺少标题。");
     const cover = image?.attributes["data-src"] || image?.attributes.src || "";
     const description = element.querySelectorAll(".site-comic-meta").map((node) => node.text.trim()).filter(Boolean).join(" · ");
@@ -98,7 +97,7 @@ class Roum30 extends ComicSource {
       id,
       title,
       cover: this.resolveUrl(cover),
-      description: roumToSimplified(description),
+      description,
     };
   }
 
@@ -173,7 +172,7 @@ class Roum30 extends ComicSource {
           for (const section of document.querySelectorAll(".site-home-section")) {
             const heading = section.querySelector("h2")?.text.trim() || section.querySelector("h3")?.text.trim() || "";
             const comics = this.parseComicElements(section.querySelectorAll("a.site-comic"));
-            if (heading && comics.length) sections[roumToSimplified(heading)] = comics;
+            if (heading && comics.length) sections[heading] = comics;
           }
           if (!Object.keys(sections).length) {
             const comics = this.parseComicList(document);
@@ -262,18 +261,18 @@ class Roum30 extends ComicSource {
       if (response.status !== 200) throw new Error("肉漫屋：详情页请求失败（HTTP " + response.status + "）。");
       const document = new HtmlDocument(response.body);
       try {
-        const title = roumToSimplified(document.querySelector(".site-book-info h1")?.text.trim() || "");
+        const title = document.querySelector(".site-book-info h1")?.text.trim() || "";
         if (!title) throw new Error("肉漫屋：详情页未找到漫画标题。");
         const cover = document.querySelector(".site-detail-cover img")?.attributes.src || "";
-        const description = roumToSimplified(document.querySelector(".site-book-synopsis")?.text.trim() || "").replace(/^叙述[：:]?\s*/, "");
+        const description = (document.querySelector(".site-book-synopsis")?.text.trim() || "").replace(/^叙述[：:]?\s*/, "");
         const fields = {};
-        const labels = document.querySelectorAll(".site-book-data dt").map((node) => roumToSimplified(node.text.trim()));
-        const values = document.querySelectorAll(".site-book-data dd").map((node) => roumToSimplified(node.text.trim()));
+        const labels = document.querySelectorAll(".site-book-data dt").map((node) => node.text.trim());
+        const values = document.querySelectorAll(".site-book-data dd").map((node) => node.text.trim());
         for (let i = 0; i < Math.min(labels.length, values.length); i++) fields[labels[i]] = values[i];
         const chapters = new Map();
         document.querySelectorAll(".site-chapter-link").forEach((node) => {
           const index = node.attributes.href.match(/\/books\/[^/?#]+\/(\d+)(?:[?#].*)?$/)?.[1];
-          if (index) chapters.set(index, roumToSimplified(node.text.trim()));
+          if (index) chapters.set(index, node.text.trim());
         });
         if (!chapters.size) throw new Error("肉漫屋：详情页未找到章节目录。");
         if (this.loadSetting("chapter_order") === "oldest") {

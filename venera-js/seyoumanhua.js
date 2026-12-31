@@ -60,7 +60,7 @@ class Seyoumanhua extends ComicSource {
     const id = link?.attributes.href?.match(/\/comic\/([^/?#]+)/)?.[1];
     if (!id) return null;
     const image = item.querySelector("img");
-    const title = this.simplifyText(link?.text.trim() || image?.attributes.alt?.replace(/漫画$/, "").trim());
+    const title = link?.text.trim() || image?.attributes.alt?.replace(/漫画$/, "").trim();
     if (!title) return null;
     const latest = item.querySelector(".updata a")?.text.trim() || item.querySelector("p")?.text.trim() || "";
     return {
@@ -69,11 +69,6 @@ class Seyoumanhua extends ComicSource {
       cover: this.resolveUrl(image?.attributes["data-original"] || image?.attributes.src || ""),
       description: latest,
     };
-  }
-
-  simplifyText(text) {
-    if (typeof text !== "string" || !text) return text || "";
-    return typeof host !== "undefined" && typeof host.toSimplifiedChinese === "function" ? host.toSimplifiedChinese(text) : text;
   }
 
   parseComicList(items) {
@@ -162,17 +157,17 @@ class Seyoumanhua extends ComicSource {
       if (response.status !== 200) throw new Error(`色友漫画详情请求失败（HTTP ${response.status}）。`);
       const document = new HtmlDocument(response.body);
       try {
-        const title = this.simplifyText(document.querySelector(".cy_title h1")?.text.trim() || "");
+        const title = document.querySelector(".cy_title h1")?.text.trim() || "";
         if (!title) throw new Error("色友漫画详情页没有找到漫画标题。");
         const chapters = new Map();
         for (const link of document.querySelectorAll('.cy_plist a[href*="/chapter/"]')) {
           const chapterId = link.attributes.href.match(/\/chapter\/([^/?#]+)/)?.[1];
-          const chapterTitle = this.simplifyText(link.querySelector("p")?.text.trim() || link.text.trim());
+          const chapterTitle = link.querySelector("p")?.text.trim() || link.text.trim();
           if (chapterId && chapterTitle) chapters.set(chapterId, chapterTitle);
         }
         const cover = document.querySelector(".cy_info_cover img")?.attributes["data-original"] || document.querySelector(".cy_info_cover img")?.attributes.src || "";
         const description = document.querySelector("#comic-description")?.text.trim() || document.querySelector(".cy_desc")?.text.trim() || "";
-        const author = this.simplifyText(document.querySelector('.cy_xinxi a[href*="/search?key="]')?.text.trim() || "");
+        const author = document.querySelector('.cy_xinxi a[href*="/search?key="]')?.text.trim() || "";
         const tags = document.querySelectorAll('.cy_xinxi a[href*="/category/"]').map((node) => node.text.trim()).filter(Boolean);
         return new ComicDetails({
           title,

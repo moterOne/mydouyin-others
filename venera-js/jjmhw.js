@@ -8,7 +8,6 @@
 
 
 
-function jjmToSimplified(text) { if (typeof text !== "string" || !text) return text || ""; return typeof host !== "undefined" && typeof host.toSimplifiedChinese === "function" ? host.toSimplifiedChinese(text) : text; }
 class Jjmhw extends ComicSource {
   name = "漫小肆韩漫";
   key = "jjmhw";
@@ -93,7 +92,7 @@ class Jjmhw extends ComicSource {
     const id = link.attributes.href.trim().match(/\/book\/([^/?#]+)/)?.[1];
     if (!id) throw new Error("漫画卡片的详情链接无效。");
     const image = element.querySelector(".mh-cover img") || element.querySelector("img[data-original]") || element.querySelector("img[src]");
-    const title = jjmToSimplified(link.attributes.title?.trim() || link.text.trim() || element.querySelector(".manga-list-2-title")?.text.trim() || image?.attributes.alt?.trim() || "");
+    const title = link.attributes.title?.trim() || link.text.trim() || element.querySelector(".manga-list-2-title")?.text.trim() || image?.attributes.alt?.trim() || "";
     if (!title) throw new Error("漫画卡片缺少标题。");
     const coverNode = element.querySelector(".mh-cover");
     const cover = coverNode?.attributes.style?.match(/url\(["']?(.*?)["']?\)/)?.[1] || image?.attributes["data-original"] || image?.attributes.src || "";
@@ -102,7 +101,7 @@ class Jjmhw extends ComicSource {
       id,
       title,
       cover: this.resolveUrl(cover),
-      description: jjmToSimplified(element.querySelector(".chapter")?.text.trim() || ""),
+      description: element.querySelector(".chapter")?.text.trim() || "",
       stars: score ? Number(score) : undefined,
     };
   }
@@ -142,7 +141,7 @@ class Jjmhw extends ComicSource {
                 if (!seen.has(comic.id)) { seen.add(comic.id); parsed.push(comic); }
               } catch (_) {}
             });
-            if (parsed.length) sections[jjmToSimplified(title.replace(/\s*更多\s*$/, "").trim())] = parsed;
+            if (parsed.length) sections[title.replace(/\s*更多\s*$/, "").trim()] = parsed;
           };
           const desktopHeadings = document.querySelectorAll(".index-title");
           const desktopLists = document.querySelectorAll(".mh-list");
@@ -218,7 +217,7 @@ class Jjmhw extends ComicSource {
         try {
           const sections = {};
           for (const section of document.querySelectorAll("ul.top-cat > li")) {
-            const title = jjmToSimplified(section.querySelector(".title")?.text.trim() || "");
+            const title = section.querySelector(".title")?.text.trim() || "";
             const seen = new Set();
             const comics = [];
             const items = [...section.querySelectorAll(".mh-item"), ...section.querySelectorAll(".mh-itme-top")];
@@ -379,7 +378,7 @@ class Jjmhw extends ComicSource {
           return {
             userName: info.querySelector(".title")?.text.trim() || "匿名",
             avatar: avatar ? this.resolveUrl(avatar) : undefined,
-            content: jjmToSimplified(content),
+            content,
             time: timeText.match(/[0-9]{4}-[0-9]{2}-[0-9]{2}(?:[ T][0-9]{2}:[0-9]{2})?/)?.[0] || timeText,
             id: vote?.attributes["data-id"] || undefined,
             score: Number(vote?.querySelector("span")?.text.trim() || 0),
@@ -426,7 +425,7 @@ class Jjmhw extends ComicSource {
         const chapters = new Map();
         document.querySelectorAll("#detail-list-select a[href^='/chapter/']").forEach((node) => {
           const chapterId = node.attributes.href.match(/\/chapter\/([^/?#]+)/)?.[1];
-          if (chapterId) chapters.set(chapterId, jjmToSimplified(node.text.trim()));
+          if (chapterId) chapters.set(chapterId, node.text.trim());
         });
         if (!chapters.size) throw new Error("漫小肆韩漫：详情页未找到章节目录。");
         if (this.loadSetting("chapter_order") === "oldest") {
@@ -436,10 +435,10 @@ class Jjmhw extends ComicSource {
         }
         const updateTime = info.querySelectorAll(".tip .block").map((node) => node.text.trim()).find((text) => /\d{4}-\d{2}-\d{2}/.test(text))?.match(/\d{4}-\d{2}-\d{2}/)?.[0] || "";
         return new ComicDetails({
-          title: jjmToSimplified(title),
+          title,
           cover: this.resolveUrl(cover),
-          description: jjmToSimplified(description),
-          tags: { 作者: author ? [jjmToSimplified(author)] : [], 标签: tags.map(jjmToSimplified) },
+          description,
+          tags: { 作者: author ? [author] : [], 标签: tags },
           chapters,
           isFavorite: document.querySelector("#addfavor")?.attributes["data-val"] === "1",
           updateTime,
